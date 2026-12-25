@@ -15,4 +15,5 @@ ENV NODE_ENV=production DATA_PROVIDER=nse LOG_LEVEL=info
 COPY --from=builder /app/dist/bundle.mjs ./dist/bundle.mjs
 COPY package.json LICENSE README.md ./
 USER node
-ENTRYPOINT ["node", "dist/bundle.mjs"]
+ENTRYPOINT ["npx", "-y", "supergateway", "--stdio", "node dist/bundle.mjs", "--port", "10000"]
+
